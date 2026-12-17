@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+assets/cache/
+*.log
+
+.venv/
+venv/
+
+state/*.json
+
+*.backup

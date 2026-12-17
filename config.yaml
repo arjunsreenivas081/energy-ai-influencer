@@ -1,0 +1,232 @@
+# Central configuration. Secrets live in .env / environment variables, never here.
+
+persona:
+  name: "Volt"
+  disclosure: "AI-generated presenter"
+  style_guide: |
+    Energetic, curious and precise. Plain language first, then the technical term.
+    Never hype. Always attribute company claims ("the company says", "according to <outlet>").
+    Short sentences made for speaking aloud.
+
+run:
+  output_dir: output
+  state_file: state/state.json
+  lookback_hours: 96          # only consider stories published in this window
+  max_story_attempts: 8       # candidate stories to try before declaring a no-post day
+  lock_ttl_minutes: 180
+
+# Languages to publish. Add more by copying a block. The first entry with code "en" is the master script.
+languages:
+  - code: en
+    name: English
+    wps: 2.6                  # spoken words per second, used to size the script to ~60s
+    script_regex: "[A-Za-zÀ-ɏ]"
+    font: "Noto Sans"
+    uppercase: true
+    labels: {source: "Source", ai: "AI-generated presenter"}
+  - code: hi
+    name: Hindi
+    wps: 2.5
+    script_regex: "[ऀ-ॿ]"
+    font: "Noto Sans Devanagari"
+    labels: {source: "स्रोत", ai: "AI द्वारा बनाया गया प्रस्तोता"}
+  - code: ml
+    name: Malayalam
+    wps: 1.9                  # Malayalam words are long; fewer words per second
+    script_regex: "[ഀ-ൿ]"
+    font: "Noto Sans Malayalam"
+    labels: {source: "ഉറവിടം", ai: "AI നിർമ്മിത അവതാരകൻ"}
+  - code: es
+    name: Spanish
+    wps: 2.8
+    script_regex: "[A-Za-zÀ-ɏ]"
+    font: "Noto Sans"
+    glossary: {AI: "IA"}
+    labels: {source: "Fuente", ai: "Presentador generado por IA"}
+
+# Terms that must survive translation verbatim (or via the per-language glossary mapping).
+protected_terms: ["AI", "LiDAR", "GPU", "LNG", "FWI", "SCADA", "BESS", "EGS", "MWD"]
+
+sources:
+  cluster_threshold: 0.38
+  max_per_feed: 30
+  exclude_title_patterns:      # never turn ads/sponsored posts into news Reels
+    - "\\bsponsored\\b"
+    - "advertorial"
+    - "partner content"
+    - "paid post"
+    - "\\bwebinar\\b"
+    - "\\bpodcast\\b"
+  deep_scan_limit: 40         # read the body of up to this many energy articles that don't mention AI in the summary
+  # tier 1: established editorial reporting (can stand alone for non-numeric claims)
+  # tier 2: trade press / wires (needs independent corroboration)
+  # tier 3: blogs / aggregators (never sufficient alone)
+  # NOTE: verify these URLs for your deployment; publishers change feeds. Reuters/Bloomberg have no public RSS;
+  # add a licensed news API as another Feed source if you need them.
+  feeds:
+    - {name: "MIT Technology Review", url: "https://www.technologyreview.com/feed/", tier: 1}
+    - {name: "Canary Media", url: "https://www.canarymedia.com/rss.rss", tier: 1}
+    - {name: "Utility Dive", url: "https://www.utilitydive.com/feeds/news/", tier: 1}
+    - {name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", tier: 1}
+    - {name: "Rigzone", url: "https://www.rigzone.com/news/rss/rigzone_latest.aspx", tier: 2}
+    - {name: "OilPrice.com", url: "https://oilprice.com/rss/main", tier: 2}
+    - {name: "Offshore Technology", url: "https://www.offshore-technology.com/feed/", tier: 2}
+    - {name: "Power Technology", url: "https://www.power-technology.com/feed/", tier: 2}
+    - {name: "Energy-Storage.news", url: "https://www.energy-storage.news/feed/", tier: 2}
+    - {name: "ThinkGeoEnergy", url: "https://www.thinkgeoenergy.com/feed/", tier: 2}
+    - {name: "TechCrunch", url: "https://techcrunch.com/feed/", tier: 2}
+    # Added later; unverified. Run `python -m energy_reel feeds` and delete any line that fails.
+    - {name: "Electrek", url: "https://electrek.co/feed/", tier: 2}
+    - {name: "Latitude Media", url: "https://www.latitudemedia.com/feed", tier: 2}
+    - {name: "DatacenterDynamics", url: "https://www.datacenterdynamics.com/en/rss/", tier: 2}
+  keywords:
+    ai:
+      - "\\bAI\\b"
+      - "artificial intelligence"
+      - "machine learning"
+      - "deep learning"
+      - "neural network"
+      - "autonomous"
+      - "digital twin"
+      - "generative"
+      - "foundation model"
+      - "algorithm"
+    energy:
+      - "seismic"
+      - "subsurface"
+      - "drilling"
+      - "wellbore"
+      - "reservoir"
+      - "geothermal"
+      - "exploration"
+      - "upstream"
+      - "offshore"
+      - "oil and gas"
+      - "\\bLNG\\b"
+      - "grid"
+      - "battery"
+      - "storage"
+      - "lithium"
+      - "hydrogen"
+      - "renewable"
+    boost:                    # topics we care about most; raise a story's score
+      - "seismic imaging"
+      - "autonomous drilling"
+      - "geothermal"
+      - "grid-scale"
+      - "energy storage"
+      - "full-waveform"
+
+factcheck:
+  min_independent_sources: 2  # primary + at least one independent outlet must support a claim
+  allow_single_tier1: true    # tier-1 primary may carry NON-numeric, non-promotional claims alone (script hedges)
+  min_verified_claims: 3
+  max_claims_extracted: 10
+  max_claims_used: 7
+  max_articles: 4
+  min_text_chars: 400
+  syndication_similarity: 0.5 # >= this 5-gram overlap means "same press release", not independent
+  reject_on_contradiction: true
+
+script:
+  target_seconds: 60
+  min_seconds: 48
+  max_seconds: 70
+  max_attempts: 3
+  beats_min: 5
+  beats_max: 8
+  banned_phrases: ["game-changer", "game changer", "revolutionary", "revolutionize", "mind-blowing", "breakthrough of the century", "will change everything", "guaranteed"]
+
+llm:
+  # provider: gemini    -> FREE tier, key from https://aistudio.google.com/apikey  (GEMINI_API_KEY)
+  # provider: anthropic -> paid, key from console.anthropic.com               (ANTHROPIC_API_KEY)
+  provider: gemini
+  model: "gemini-3.5-flash-lite"          # model names change; if this one is gone the program tries the fallbacks below,
+  fallback_models: ["gemini-2.5-flash-lite", "gemini-3.5-flash-lite"]   # then asks Google which Flash models your key can use
+  max_tokens: 8192
+  api_key_env: GEMINI_API_KEY
+  min_interval_seconds: 7       # stay under the free tier's requests-per-minute limit
+
+tts:
+  # provider: edge       -> FREE Microsoft Edge neural voices, no key needed (pip install edge-tts)
+  # provider: elevenlabs -> paid-quality cloning/custom voices (needs ELEVENLABS_API_KEY + voice id)
+  provider: edge
+  edge_voices:                  # one consistent voice per language (run `python -m edge_tts --list-voices` to browse)
+    en: "en-US-AndrewNeural"
+    hi: "hi-IN-MadhurNeural"
+    ml: "ml-IN-MidhunNeural"
+    es: "es-ES-AlvaroNeural"
+  edge_rate: "+0%"
+  # Verify the chosen model supports each target language (e.g. Malayalam) in ElevenLabs' current docs.
+  model_id: "eleven_multilingual_v2"
+  api_key_env: ELEVENLABS_API_KEY
+  voice_id_env: ELEVENLABS_VOICE_ID
+  stability: 0.5
+  similarity_boost: 0.8
+  style: 0.2
+  # 1:1 token replacements applied ONLY to the audio text (captions keep the original word)
+  pronunciations:
+    en: {LiDAR: "lie-dar", GPUs: "G-P-Us", GPU: "G-P-U", LNG: "L-N-G"}
+
+avatar:
+  provider: local             # local = free robot presenter "Volt" (lip-synced to the audio). heygen = paid photoreal avatar
+  fallback: local             # used if the provider fails: alert is sent, post still goes out
+  api_key_env: HEYGEN_API_KEY
+  avatar_id_env: HEYGEN_AVATAR_ID
+  width: 720
+  height: 1280
+  poll_seconds: 10
+  timeout_minutes: 25
+
+broll:
+  provider: pexels            # pexels | generated
+  api_key_env: PEXELS_API_KEY
+  cache_dir: assets/cache/broll       # free Pexels key is optional; without it, animated gradient backgrounds are used
+  credit_in_caption: true
+  fallback_queries: ["offshore oil rig", "wind turbines at sunset", "data center servers", "power grid transmission towers", "geologist rock layers"]
+
+captions:
+  words_per_chunk: 3
+  max_chars: 22
+  font_size: 84
+  primary: "#FFFFFF"
+  accent: "#FFD400"
+  outline: "#000000"
+  y: 540                      # vertical centre of the caption block (1080x1920 space); sits above the presenter's head
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20
+  preset: medium
+  tail_seconds: 0.6
+  music_file: null            # e.g. assets/music/bed.mp3 (royalty-free). Ducked under the voice.
+  music_volume: 0.07
+  avatar_y_offset: 0
+  chroma_key: "0x00FF00"
+  chroma_similarity: 0.2
+  chroma_blend: 0.08
+  fonts_dir: assets/fonts     # optional: drop .ttf/.otf files here
+
+publish:
+  # false = FREE manual mode: the program renders reel.mp4 + caption.txt + sources_comment.txt and YOU upload it
+  # from your phone/PC (2 minutes). true = post automatically through the Instagram Graph API (free, but needs a
+  # Meta developer app, a Business/Creator account and a Facebook Page; see FREE_SETUP.md, optional part).
+  enabled: false
+  graph_base: "https://graph.facebook.com"
+  graph_version: "v22.0"      # bump periodically
+  user_id_env: IG_USER_ID
+  token_env: IG_ACCESS_TOKEN
+  share_to_feed: true
+  post_sources_comment: true
+  max_hashtags: 8
+  base_hashtags: ["#AI", "#Energy"]
+  status_poll_seconds: 8
+  status_timeout_minutes: 12
+  gap_between_posts_minutes: 0
+
+alerts:
+  webhook_env: ALERT_WEBHOOK_URL
+  healthcheck_env: HEALTHCHECK_URL
+  on_success: true

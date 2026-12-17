@@ -1,0 +1,79 @@
+name: Daily AI-Energy Reel (OPTIONAL - the local PC route in FREE_SETUP.md is the main one)
+
+on:
+  schedule:
+    - cron: "30 2 * * *"      # 02:30 UTC = 08:00 IST. GitHub cron is UTC and can start several minutes late.
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Comma-separated language codes (blank = all)"
+        required: false
+      no_publish:
+        description: "Render only, do not post"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+permissions:
+  contents: write              # commits state/state.json so tomorrow remembers what was posted
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages (ffmpeg with libass, Indic/Latin fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-ui-core fonts-dejavu-core fontconfig
+          fc-cache -f
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Pre-flight
+        env: &secrets
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          # only when publish.enabled: true
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python -m energy_reel doctor --online
+
+      - name: Run pipeline
+        env: *secrets
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.langs }}" ]; then ARGS="$ARGS --langs ${{ github.event.inputs.langs }}"; fi
+          if [ "${{ github.event.inputs.no_publish }}" = "true" ]; then ARGS="$ARGS --no-publish"; fi
+          python -m energy_reel run $ARGS
+
+      - name: Save state (what was already covered)
+        if: always()
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add state/state.json || true
+          git diff --cached --quiet || (git commit -m "chore: update reel state [skip ci]" && git pull --rebase && git push)
+
+      - name: Upload artifacts (videos, scripts, logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-output-${{ github.run_id }}
+          path: output/
+          retention-days: 14

@@ -1,0 +1,131 @@
+{
+  "_comment": "Entirely FICTIONAL stories/companies for offline dry runs and tests. Nothing here is real news and dry runs never publish.",
+  "items": [
+    {
+      "title": "Acme Geophysics says AI cut deepwater seismic processing from 11 weeks to 48 hours",
+      "url": "https://energywire.example/news/acme-ai-seismic-48-hours",
+      "source": "Energy Wire",
+      "domain": "energywire.example",
+      "tier": 1,
+      "hours_ago": 6,
+      "summary": "Acme Geophysics reports a large speed-up in seismic imaging using a neural network.",
+      "text": "Acme Geophysics said on Monday that its AI-driven seismic imaging platform cut the processing time for a deepwater survey from 11 weeks to 48 hours. The company ran the system on 3.2 petabytes of seismic data from a block in the Gulf of Mexico. Engineers trained a neural network to perform full-waveform inversion, a technique that turns recorded echoes into a detailed map of the rock layers beneath the seabed. According to Acme, the model improved the resolution of subsalt images by 35 percent compared with conventional workflows. An independent geophysicist at Gulfport Technical Institute, who was not involved in the project, said the results look credible but need to be tested in more basins. The platform runs on 512 GPUs. Acme plans to offer it to operators in 2027. The company did not disclose pricing."
+    },
+    {
+      "title": "Subsea explorers may soon get seismic images in days, not months",
+      "url": "https://subsurfacedaily.example/2026/12/seismic-days-not-months",
+      "source": "Subsurface Daily",
+      "domain": "subsurfacedaily.example",
+      "tier": 2,
+      "hours_ago": 9,
+      "summary": "A neural network speeds up full-waveform inversion in a Gulf of Mexico test.",
+      "text": "Offshore explorers have long waited months for seismic data to be turned into usable images. Acme Geophysics now claims that waiting time can shrink dramatically: a Gulf of Mexico deepwater survey that once required 11 weeks of processing was completed in 48 hours, the firm announced. The dataset totalled 3.2 petabytes. Acme credits a neural network trained for full-waveform inversion, which reconstructs the velocity of sound through rock layers. Images of formations below salt layers became 35 percent sharper, the firm reports. A university geophysicist who reviewed the claims described them as credible, while cautioning that more basins must be tested before the approach is trusted widely."
+    },
+    {
+      "title": "Why seismic processing is the next big GPU workload",
+      "url": "https://gridtech.example/review/seismic-gpu-workload",
+      "source": "GridTech Review",
+      "domain": "gridtech.example",
+      "tier": 2,
+      "hours_ago": 12,
+      "summary": "Compute-hungry seismic workloads meet AI acceleration.",
+      "text": "Seismic processing is one of the most compute-hungry jobs in the energy industry, and Acme Geophysics says it has found a way to speed it up. In a deepwater test in the Gulf of Mexico, the company's AI platform reduced turnaround from 11 weeks to 48 hours, according to a statement. Its platform runs on 512 GPUs working in parallel. Acme expects to make the platform available to operators in 2027, but has not said what it will cost. Analysts note that faster imaging could help explorers decide sooner where to drill."
+    },
+    {
+      "title": "BoreMax Drilling Systems autonomous rig drills 4,000 meters in 2 days",
+      "url": "https://drillingnews.example/boremax-autonomous-rig",
+      "source": "Drilling News",
+      "domain": "drillingnews.example",
+      "tier": 2,
+      "hours_ago": 3,
+      "summary": "Press release about an autonomous drilling rig.",
+      "text": "BoreMax Drilling Systems announced that its autonomous drilling rig drilled 4,000 meters in 2 days during a field trial. The company said its AI controller reduced non-productive time by 60 percent. BoreMax stated that the rig requires no human driller on the rig floor. The firm plans to commercialise the technology in 2028 and says it is already in talks with several operators about deployments. The trial took place at an onshore test site over a period of several weeks. BoreMax said the controller adjusts weight on bit and rotary speed automatically using live sensor data from the drill string. The company added that safety systems can halt drilling if pressure readings leave a preset range. BoreMax has not released independent verification of the figures."
+    },
+    {
+      "title": "BoreMax autonomous rig drills 4,000 meters in 2 days, company announces",
+      "url": "https://rigfeed.example/boremax-autonomous-rig-news",
+      "source": "RigFeed",
+      "domain": "rigfeed.example",
+      "tier": 2,
+      "hours_ago": 4,
+      "summary": "Same press release, republished.",
+      "text": "BoreMax Drilling Systems announced that its autonomous drilling rig drilled 4,000 meters in 2 days during a field trial. The company said its AI controller reduced non-productive time by 60 percent. BoreMax stated that the rig requires no human driller on the rig floor. The firm plans to commercialise the technology in 2028 and says it is already in talks with several operators about deployments. The trial took place at an onshore test site over a period of several weeks. BoreMax said the controller adjusts weight on bit and rotary speed automatically using live sensor data from the drill string. The company added that safety systems can halt drilling if pressure readings leave a preset range. BoreMax has not released independent verification of the figures. Read more on our site."
+    },
+    {
+      "title": "Oil prices edge lower as inventories rise",
+      "url": "https://energywire.example/news/oil-prices-edge-lower",
+      "source": "Energy Wire",
+      "domain": "energywire.example",
+      "tier": 1,
+      "hours_ago": 2,
+      "summary": "Crude futures slipped on Tuesday after a rise in US inventories.",
+      "text": "Crude futures slipped on Tuesday after a rise in US inventories. Traders are watching demand data."
+    },
+    {
+      "title": "Old story: AI helps map lithium brine",
+      "url": "https://subsurfacedaily.example/2026/12/old-lithium-ai",
+      "source": "Subsurface Daily",
+      "domain": "subsurfacedaily.example",
+      "tier": 2,
+      "hours_ago": 120,
+      "summary": "Outside the lookback window; must be ignored.",
+      "text": "An older article about machine learning and lithium exploration that falls outside the lookback window."
+    }
+  ],
+  "script_en": {
+    "title": "AI maps rock under the sea in 48 hours instead of 11 weeks",
+    "hashtags": [
+      "#AI",
+      "#Energy",
+      "#Geoscience",
+      "#SeismicImaging",
+      "#EnergyTransition",
+      "#OilAndGas",
+      "#DeepTech"
+    ],
+    "beats": [
+      {
+        "text": "48 hours instead of 11 weeks: AI just changed how we map the rock beneath the sea.",
+        "broll_query": "deep ocean underwater"
+      },
+      {
+        "text": "That's what Acme Geophysics says its AI seismic imaging did on a deepwater survey in the Gulf of Mexico.",
+        "broll_query": "offshore drilling platform"
+      },
+      {
+        "text": "The team trained a neural network to run full-waveform inversion, a method that turns echoes into a detailed map of rock layers, across 3.2 petabytes of data.",
+        "broll_query": "data visualization abstract"
+      },
+      {
+        "text": "The company reports sharper subsalt images, up 35 percent in resolution, and the system runs on 512 GPUs.",
+        "broll_query": "server racks data center"
+      },
+      {
+        "text": "An independent geophysicist told Energy Wire the results look credible, but they need testing in more basins.",
+        "broll_query": "geologist analyzing rock"
+      },
+      {
+        "text": "Acme plans to offer the platform to operators in 2027. Source: Energy Wire. Follow for tomorrow's AI energy briefing.",
+        "broll_query": "oil rig sunset"
+      }
+    ]
+  },
+  "translations": {
+    "ml": [
+      "11 ആഴ്ചയ്ക്ക് പകരം 48 മണിക്കൂർ: കടലിനടിയിലെ പാറകളുടെ ഭൂപടം തയ്യാറാക്കുന്ന രീതി AI മാറ്റിമറിച്ചു.",
+      "മെക്സിക്കോ ഉൾക്കടലിലെ ആഴക്കടൽ സർവേയിൽ Acme Geophysics-ന്റെ AI സീസ്മിക് ഇമേജിംഗ് ഇത് സാധ്യമാക്കിയെന്ന് കമ്പനി പറയുന്നു.",
+      "3.2 പെറ്റാബൈറ്റ് ഡാറ്റയിൽ, പ്രതിധ്വനികളെ പാറത്തട്ടുകളുടെ വിശദമായ ഭൂപടമാക്കുന്ന ഫുൾ-വേവ്ഫോം ഇൻവേർഷൻ നടത്താൻ ടീം ഒരു ന്യൂറൽ നെറ്റ്‌വർക്കിനെ പരിശീലിപ്പിച്ചു.",
+      "സബ്സാൾട്ട് ചിത്രങ്ങളുടെ റെസല്യൂഷൻ 35 ശതമാനം കൂടിയെന്നും സിസ്റ്റം 512 GPU-കളിലാണ് പ്രവർത്തിക്കുന്നതെന്നും കമ്പനി റിപ്പോർട്ട് ചെയ്യുന്നു.",
+      "ഫലങ്ങൾ വിശ്വസനീയമായി തോന്നുന്നുവെന്നും എന്നാൽ കൂടുതൽ ബേസിനുകളിൽ പരീക്ഷിക്കണമെന്നും ഒരു സ്വതന്ത്ര ജിയോഫിസിസ്റ്റ് Energy Wire-നോട് പറഞ്ഞു.",
+      "2027-ൽ ഓപ്പറേറ്റർമാർക്ക് പ്ലാറ്റ്ഫോം നൽകാൻ Acme ലക്ഷ്യമിടുന്നു. ഉറവിടം: Energy Wire. നാളത്തെ AI എനർജി ബ്രീഫിംഗിനായി ഫോളോ ചെയ്യൂ."
+    ],
+    "es": [
+      "48 horas en lugar de 11 semanas: la IA acaba de cambiar cómo se mapea la roca bajo el mar.",
+      "Eso asegura Acme Geophysics que logró su imagen sísmica con IA en un estudio de aguas profundas en el Golfo de México.",
+      "El equipo entrenó una red neuronal para ejecutar inversión de forma de onda completa, un método que convierte ecos en un mapa detallado de capas de roca, con 3.2 petabytes de datos.",
+      "La empresa reporta imágenes más nítidas bajo la sal, con 35 por ciento más de resolución, y el sistema funciona con 512 GPU.",
+      "Un geofísico independiente dijo a Energy Wire que los resultados parecen creíbles, pero deben probarse en más cuencas.",
+      "Acme planea ofrecer la plataforma a operadores en 2027. Fuente: Energy Wire. Sigue para el informe de mañana sobre IA y energía."
+    ]
+  }
+}
